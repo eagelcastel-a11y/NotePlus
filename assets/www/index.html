@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>NotePlus</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hljs-theme.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button class="ib" id="bMenu" aria-label="Menu">&#9776;</button>
+    <div id="title" class="ell">Untitled</div>
+    <button class="ib big" id="bSmaller" aria-label="Smaller text">A&minus;</button>
+    <button class="ib big" id="bBigger" aria-label="Bigger text">A+</button>
+    <button class="ib" id="bMode" aria-label="Edit / Preview">&#128065;</button>
+    <button class="ib" id="bSave" aria-label="Save">&#128190;</button>
+  </header>
+  <nav id="tabs"></nav>
+  <div id="findbar" class="hidden">
+    <div class="frow">
+      <input id="fFind" placeholder="Find" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button class="sb" id="fPrev">&#9650;</button>
+      <button class="sb" id="fNext">&#9660;</button>
+      <button class="sb" id="fCase" title="Match case">Aa</button>
+      <button class="sb" id="fClose">&#10005;</button>
+    </div>
+    <div class="frow">
+      <input id="fRep" placeholder="Replace with" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button class="sb wide" id="fOne">Replace</button>
+      <button class="sb wide" id="fAll">All</button>
+    </div>
+    <div id="fInfo"></div>
+  </div>
+  <main id="main" class="mode-edit">
+    <div id="edwrap"><pre id="hl" aria-hidden="true"><code id="hlc"></code></pre><textarea id="ed" wrap="soft" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" dir="auto" placeholder="Start typing..."></textarea></div>
+    <div id="pv" class="md"></div>
+  </main>
+  <div id="mdbar">
+    <button data-a="undo">&#8630;</button>
+    <button data-a="redo">&#8631;</button>
+    <button data-a="b"><b>B</b></button>
+    <button data-a="i"><i>I</i></button>
+    <button data-a="s"><s>S</s></button>
+    <button data-a="h">H</button>
+    <button data-a="ul">&#8226;</button>
+    <button data-a="ol">1.</button>
+    <button data-a="task">&#9744;</button>
+    <button data-a="quote">&#10077;</button>
+    <button data-a="code">&lt;/&gt;</button>
+    <button data-a="block">```</button>
+    <button data-a="link">&#128279;</button>
+    <button data-a="table">&#9638;</button>
+    <button data-a="hr">&#8213;</button>
+    <button data-a="find">&#128269;</button>
+  </div>
+  <footer id="status"><span id="stPos"></span><span id="stCount"></span><span id="stMod"></span></footer>
+</div>
+
+<div id="shade" class="hidden"></div>
+<aside id="drawer" class="hidden">
+  <div class="dh">NotePlus</div>
+  <button class="di" data-m="new">&#10133; New note</button>
+  <button class="di" data-m="open">&#128194; Open file</button>
+  <button class="di" data-m="save">&#128190; Save</button>
+  <button class="di" data-m="saveas">&#128221; Save as&hellip;</button>
+  <div class="dsub">Export as</div>
+  <div class="dgrid">
+    <button data-m="ex-txt">TXT</button>
+    <button data-m="ex-md">MD</button>
+    <button data-m="ex-html">HTML</button>
+    <button data-m="ex-pdf">PDF</button>
+    <button data-m="ex-docx">DOCX</button>
+    <button data-m="ex-xlsx">Excel</button>
+    <button data-m="ex-csv">CSV</button>
+    <button data-m="ex-tsv">TSV</button>
+    <button data-m="ex-json">JSON</button>
+    <button data-m="ex-rtf">RTF</button>
+    <button data-m="ex-xml">XML</button>
+    <button data-m="ex-other" style="grid-column:span 3">Other format&hellip;</button>
+  </div>
+  <button class="di" data-m="share">&#128228; Share text</button>
+  <button class="di" data-m="find">&#128269; Find &amp; replace</button>
+  <button class="di" data-m="kind" id="miKind">&#127912; Language / file type</button>
+  <button class="di" data-m="close">&#10006; Close this tab</button>
+  <button class="di" data-m="settings">&#9881; Settings</button>
+  <div class="dsub">Recent files</div>
+  <div id="recent"></div>
+</aside>
+
+<div id="modal" class="hidden"><div id="mbox"></div></div>
+<div id="toast" class="hidden"></div>
+
+<script src="marked.min.js"></script>
+<script src="highlight.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
